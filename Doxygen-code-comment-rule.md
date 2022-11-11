@@ -1,5 +1,5 @@
 # Module definition
-The file "__init__.py" starts with the following module definition for Doxygen :
+The file "__ init __.py" starts with the following module definition for Doxygen :
 ```
 """ @package <Package name>
 <Package short description>
@@ -40,12 +40,12 @@ The declaration of a method is followed by the following method definition for D
 Where:
 - \<Method description\> has to be replaced by a short description of the method (no line break, two sentences maximum).
 - The doxygen special command ```@param[in]``` is used to define an input if any:
- - \<Input name\> has to be replaced by the input name
- - \<Input description\> has to be replaced by a short description of the input (no line break, two sentences maximum).
+  - \<Input name\> has to be replaced by the input name
+  - \<Input description\> has to be replaced by a short description of the input (no line break, two sentences maximum).
 - The doxygen special command ```@param[out]``` is used to define an output if any:
- - \<Output name\> has to be replaced by the output name
- - \<Output description\> has to be replaced by a short description of the output (no line break, two sentences maximum).
+  - \<Output name\> has to be replaced by the output name
+  - \<Output description\> has to be replaced by a short description of the output (no line break, two sentences maximum).
 - The doxygen special command ```@return``` is used to define the returned value:
- - \<Return description\> has to be replaced by a short description of the returned value (no line break, two sentences maximum).
- - If no value is returned, then \<Return description\> has to be replaced by "None"
+  - \<Return description\> has to be replaced by a short description of the returned value (no line break, two sentences maximum).
+  - If no value is returned, then \<Return description\> has to be replaced by "None"
 
