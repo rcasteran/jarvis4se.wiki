@@ -28,6 +28,25 @@ Where:
 
 Thanks to this definition the class can be referenced in other code comments by using the Doxygen special command ```@ref <Class name>```
 
+# Class attribute definition
+The declaration of the constructor "__ init __" of a class is followed by the following definition of its attributes for Doxygen:
+```
+""" @var <Attribute name 1>
+<Attribute short description>\n
+<Attribute full description>
+
+(...)
+
+@var <Attribute name n>
+<Attribute short description>\n
+<Attribute full description>
+"""
+```
+Where:
+- \<Attribute name\> has to be replaced by the name of the attribute 
+- \<Attribute short description\> has to be replaced by a short description of the attribute (no line break, two sentences maximum).
+- \<Attribute full description\> has to be replaced by the full description of the attribute (line breaks, multiple sentences). Line breaks must be done using the carriage return ```\n```
+
 # Method definition
 The declaration of a method is followed by the following method definition for Doxygen:
 ```
