@@ -1,5 +1,5 @@
-# Module definition
-The file "__ init __.py" starts with the following module definition for Doxygen :
+# Package definition
+The file "__ init __.py" starts with the following package definition for Doxygen:
 ```
 """ @package <Package name>
 <Package short description>
@@ -8,20 +8,33 @@ The file "__ init __.py" starts with the following module definition for Doxygen
 """
 ```
 Where:
-- \<Package name\> has to be replaced by the name of the module
-- \<Package short description\> has to be replaced by a short description of the module (no line break, two sentences maximum).
-- \<Package full description\> has te be replaced by the full description of the module (line breaks, multiple sentences)
+- \<Package name\> has to be replaced by the name of the package
+- \<Package short description\> has to be replaced by a short description of the package (no line break, two sentences maximum).
+- \<Package full description\> has te be replaced by the full description of the package (line breaks, multiple sentences)
+
+# Module definition
+The main file of the module starts with the module definition for Doxygen:
+```
+"""@defgroup <Module name>
+<Module short description>
+"""
+```
+Where:
+- \<Module name\> has to be replaced by the name of the module
+- \<Module short description\> has to be replaced by a short description of the module (no line break, two sentences maximum).
 
 # Class definition
 The declaration of a class is followed by the following class definition for Doxygen:
 ```
-""" @anchor <Class name>
+"""@ingroup <Module name>
+@anchor <Class name>
 <Class short description>
 
 <Class full description>
 """
 ```
 Where:
+- \<Module name\> has to be replaced by the name of the module
 - \<Class name\> has to be replaced by the name of the class
 - \<Class short description\> has to be replaced by a short description of the class (no line break, two sentences maximum).
 - \<Class full description\> has to be replaced by the full description of the class (line breaks, multiple sentences)
@@ -50,13 +63,15 @@ Where:
 # Method definition
 The declaration of a method is followed by the following method definition for Doxygen:
 ```
-""" <Method description>
+"""@ingroup <Module name>
+<Method description>
 @param[in] <Input name> <Input description>
 @param[out] <Output name> <Output description>
 @return <Return description>
 """
 ```
 Where:
+- \<Module name\> has to be replaced by the name of the module
 - \<Method description\> has to be replaced by a short description of the method (no line break, two sentences maximum).
 - The doxygen special command ```@param[in]``` is used to define an input if any:
   - \<Input name\> has to be replaced by the input name
