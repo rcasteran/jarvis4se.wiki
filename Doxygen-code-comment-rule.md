@@ -65,8 +65,8 @@ The declaration of a method is followed by the following method definition for D
 ```
 """@ingroup <Module name>
 <Method description>
-@param[in] <Input name> <Input description>
-@param[out] <Output name> <Output description>
+@param[in] <Input name> : <Input description>
+@param[out] <Output name> : <Output description>
 @return <Return description>
 """
 ```
