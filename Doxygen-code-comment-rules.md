@@ -99,14 +99,40 @@ Where:
 ## Test code
 Same rule applies for each test method.
 
-**Additional rule**: the test method name must begin with **test_**
+**Additional rule**: the test method name begins with **test_**
 
-**Additional rule**: the test method name must refer explicity to the name of a test module as followed:
-- Methods refering to the module "test_plantuml_context" must have a name ending with **_plantuml_context**
-- Methods refering to the module "test_plantuml_decomposition" must have a name ending with **_plantuml_decomposition**
-- Methods refering to the module "test_plantuml_sequence" must have a name ending with **_plantuml_definition**
-- Methods refering to the module "test_plantuml_state" must have a name ending with **_plantuml_state**
-- Methods refering to the module "test_input_cell" must have a name ending with **_in**
-- Methods refering to the module "test_magic_tools" must have a name ending with **_tool**
-- Methods refering to the module "test_question_answer" must have a name ending with **_answer**
-- Methods refering to the module "test_xml_file" must have a name ending with **_xml**
+**Additional rule**: the test method name refers explicity to the name of a test module as followed:
+- Methods refering to the module "test_plantuml_context" has a name ending with **_plantuml_context**
+- Methods refering to the module "test_plantuml_decomposition" has a name ending with **_plantuml_decomposition**
+- Methods refering to the module "test_plantuml_sequence" has a name ending with **_plantuml_definition**
+- Methods refering to the module "test_plantuml_state" has a name ending with **_plantuml_state**
+- Methods refering to the module "test_input_cell" has a name ending with **_in**
+- Methods refering to the module "test_magic_tools" has a name ending with **_tool**
+- Methods refering to the module "test_question_answer" has a name ending with **_answer**
+- Methods refering to the module "test_xml_file" has a name ending with **_xml**
+
+# Input vector definition
+*The following rules apply for test code only*
+
+The declaration of an input vector in the file "conftest.py" is followed by the following definition for Doxygen:
+```
+""" @ingroup <test module>
+@anchor <input vector name>
+Defines input fixture for @ref <test name>
+
+@return input fixture
+
+**Jarvis4se equivalent:**
+
+<Jarvis commands list>
+"""
+```
+Where:
+- \<test module\> has to be replaced by the module name for which the input vector is applicable
+  - If the input vector is used by different tests defined in different test modules, then the most relevant test module name has to be taken.
+- \<input vector name\> has to be replaced by the input vector name
+  - The input vector name begins with "input_"
+- \<test name\> has to be replaced by the test name for which the input vector is applicable
+  - If the input vector is used by different tests, then the doxygen special command ```@ref``` has to be used before each test name
+- \<Jarvis commands list\> has to be replaced by the list of Jarvis commands defining the input vector
+  - The list contains only one Jarvis command per line
