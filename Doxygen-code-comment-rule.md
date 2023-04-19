@@ -1,4 +1,5 @@
 # Package definition
+## Source code
 The file "__ init __.py" starts with the following package definition for Doxygen:
 ```
 """ @package <Package name>
@@ -12,7 +13,11 @@ Where:
 - \<Package short description\> has to be replaced by a short description of the package (no line break, two sentences maximum).
 - \<Package full description\> has te be replaced by the full description of the package (line breaks, multiple sentences)
 
+## Test code
+Same rule applies for the file "conftest.py"
+
 # Module definition
+## Source code
 The main file of the module starts with the module definition for Doxygen:
 ```
 """@defgroup <Module name>
@@ -23,7 +28,12 @@ Where:
 - \<Module name\> has to be replaced by the name of the module
 - \<Module short description\> has to be replaced by a short description of the module (no line break, two sentences maximum).
 
+## Test code
+Same rule applies for each test file
+
 # Class definition
+*The following rules apply for source and test codes*
+
 The declaration of a class is followed by the following class definition for Doxygen:
 ```
 """@ingroup <Module name>
@@ -42,6 +52,8 @@ Where:
 Thanks to this definition the class can be referenced in other code comments by using the Doxygen special command ```@ref <Class name>```
 
 # Class attribute definition
+*The following rules apply for source and test codes*
+
 The declaration of the constructor "__ init __" of a class is followed by the following definition of its attributes for Doxygen:
 ```
 """ @var <Attribute name 1>
@@ -61,6 +73,7 @@ Where:
 - \<Attribute full description\> has to be replaced by the full description of the attribute (line breaks, multiple sentences). Line breaks must be done using the carriage return ```\n```
 
 # Method definition
+## Source code
 The declaration of a method is followed by the following method definition for Doxygen:
 ```
 """@ingroup <Module name>
@@ -83,3 +96,17 @@ Where:
   - \<Return description\> has to be replaced by a short description of the returned value (no line break, two sentences maximum).
   - If no value is returned, then \<Return description\> has to be replaced by "None"
 
+## Test code
+Same rule applies for each test method.
+
+**Additional rule**: the test method name must begin with **test_**
+
+**Additional rule**: the test method name must refer explicity to the name of a test module as followed:
+- Methods refering to the module "test_plantuml_context" must have a name ending with **_plantuml_context**
+- Methods refering to the module "test_plantuml_decomposition" must have a name ending with **_plantuml_decomposition**
+- Methods refering to the module "test_plantuml_sequence" must have a name ending with **_plantuml_definition**
+- Methods refering to the module "test_plantuml_state" must have a name ending with **_plantuml_state**
+- Methods refering to the module "test_input_cell" must have a name ending with **_in**
+- Methods refering to the module "test_magic_tools" must have a name ending with **_tool**
+- Methods refering to the module "test_question_answer" must have a name ending with **_answer**
+- Methods refering to the module "test_xml_file" must have a name ending with **_xml**
